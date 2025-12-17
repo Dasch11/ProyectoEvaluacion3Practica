@@ -1,0 +1,41 @@
+version: '3.8'
+services:
+
+  api-rest:
+    build: . 
+    image: proyectospringmongo/api-rest:latest
+    container_name: api-spring-mongo
+    
+    ports:
+      - "8080:8080"
+   
+    depends_on:
+      - mongodb
+    
+    environment:
+   
+      - SPRING_DATA_MONGODB_URI=mongodb://mongodb:27017/evaluacion3mongo 
+    restart: always
+
+  
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb-db
+    
+ 
+    ports:
+      - "2023:27017" 
+    
+    volumes:
+     
+      - mongodb_data:/data/db 
+      
+    environment:
+    
+      MONGO_INITDB_DATABASE: evaluacion3mongo
+      
+    restart: always
+
+
+volumes:
+  mongodb_data:
